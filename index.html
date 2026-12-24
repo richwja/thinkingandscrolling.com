@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-GB" data-theme="parchment"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>The Scrolls</title><meta name="description" content="A reading app for the time you’d lose to a feed. Short histories and interesting facts, one idea to a page."><script>if(matchMedia("(max-width: 899px)").matches)location.replace("/m/")</script><script>try{var t=localStorage.getItem("scrolls-theme");if(t){document.documentElement.dataset.theme=t;if(t==="obsidian"||t==="lunar")document.documentElement.classList.add("dark")}}catch(e){}</script><link rel="stylesheet" href="/fonts.css"><style>
+<!doctype html><html lang="en-GB" data-theme="parchment"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>The Scrolls</title><meta name="description" content="A reading app for the time you’d lose to a feed. Short histories and interesting facts, one idea to a page."><script>if(matchMedia("(max-width: 899px)").matches)location.replace("/m/")</script><script>try{var t=localStorage.getItem("scrolls-theme");if(t){document.documentElement.dataset.theme=t;if(t==="obsidian"||t==="lunar")document.documentElement.classList.add("dark")}}catch(e){}</script><link rel="preload" href="/fonts/Fraunces72pt-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/Fraunces9pt-Regular.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Fraunces Display";src:url(/fonts/Fraunces72pt-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Fraunces Display";src:url(/fonts/Fraunces72pt-SemiBold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:"Fraunces Text";src:url(/fonts/Fraunces9pt-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Source Serif 4";src:url(/fonts/SourceSerif4-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Source Serif 4";src:url(/fonts/SourceSerif4-It.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:"Source Serif 4";src:url(/fonts/SourceSerif4-Semibold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}</style><style>
 :root{--bg:#0A0A0B;--ink:#F0EDE7;--ink-2:#B8B3A8;--ink-3:#8A857C;--rule:#2a2826;--pa:#F5F0E8;--pa-ink:#1A1613;--pa-2:#5C4A3E;--pa-3:#9C8A7A;
 --display:"Fraunces Display",Georgia,serif;--chrome:"Fraunces Text",Georgia,serif;--text:"Source Serif 4",Georgia,serif;--side:clamp(20px,5vw,32px);
 --w1:rgba(168,143,217,.42);--w2:rgba(98,192,187,.42);--w3:rgba(235,194,84,.5);--w4:rgba(227,136,168,.38);--wb:multiply;color-scheme:dark}
@@ -120,10 +120,26 @@ body.show-ten .side{opacity:1;transform:none}
 .ten li{width:fit-content;color:var(--ink-2);transition:color .4s}.ten li.on{color:var(--ink)}
 @media (max-width:899px){.side{display:none}}
 main{padding-bottom:clamp(80px,10vw,140px)}
-</style></head><body>
+
+body{transition:background-color .18s,color .18s}
+.bl{background:rgb(var(--c));-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+ transition:opacity .55s cubic-bezier(.3,.6,.3,1),background-color .18s;will-change:opacity}
+.blooms,.blooms.swap{opacity:1;transition:none}
+.hw{transition:color .14s}
+.wash-under{z-index:-1;contain:strict}
+.fw{position:absolute;pointer-events:none}
+.fl{position:absolute;overflow:hidden;will-change:transform;
+ -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - var(--fe,14px)),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - var(--fe,14px)),transparent)}
+.fi{position:absolute;will-change:transform;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.fw.shown .fl,.fw.shown .fi{transform:none!important}
+
+html,body{touch-action:pan-y pinch-zoom}
+.drawer{will-change:transform;touch-action:pan-y}
+.drawer::backdrop{transition:opacity .28s;opacity:var(--bd,1)}
+.bl[data-b="0"]{-webkit-mask-image:url(/img/blooms/b-559c334ff3-l.webp);mask-image:url(/img/blooms/b-559c334ff3-l.webp)}html.dark .bl[data-b="0"]{-webkit-mask-image:url(/img/blooms/b-559c334ff3-d.webp);mask-image:url(/img/blooms/b-559c334ff3-d.webp)}.bl[data-b="1"]{-webkit-mask-image:url(/img/blooms/b-a9aac45219-l.webp);mask-image:url(/img/blooms/b-a9aac45219-l.webp)}html.dark .bl[data-b="1"]{-webkit-mask-image:url(/img/blooms/b-a9aac45219-d.webp);mask-image:url(/img/blooms/b-a9aac45219-d.webp)}.bl[data-b="2"]{-webkit-mask-image:url(/img/blooms/b-7040a6e7e2-l.webp);mask-image:url(/img/blooms/b-7040a6e7e2-l.webp)}html.dark .bl[data-b="2"]{-webkit-mask-image:url(/img/blooms/b-7040a6e7e2-d.webp);mask-image:url(/img/blooms/b-7040a6e7e2-d.webp)}.bl[data-b="3"]{-webkit-mask-image:url(/img/blooms/b-2bcac6c46e-l.webp);mask-image:url(/img/blooms/b-2bcac6c46e-l.webp)}html.dark .bl[data-b="3"]{-webkit-mask-image:url(/img/blooms/b-2bcac6c46e-d.webp);mask-image:url(/img/blooms/b-2bcac6c46e-d.webp)}.bl[data-b="4"]{-webkit-mask-image:url(/img/blooms/b-641273de0d-l.webp);mask-image:url(/img/blooms/b-641273de0d-l.webp)}html.dark .bl[data-b="4"]{-webkit-mask-image:url(/img/blooms/b-641273de0d-d.webp);mask-image:url(/img/blooms/b-641273de0d-d.webp)}</style></head><body>
 <header class="hd"><a class="name" href="/">The Scrolls</a><button class="mark" type="button" popovertarget="menu" aria-label="Menu"><i></i><i></i></button></header><nav class="drawer" id="menu" popover aria-label="Menu"><button class="close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><a href="/support/">Support</a><a href="/privacy/">Privacy</a><div class="themes" role="group" aria-label="Theme"><span class="label">Theme</span><div class="swatches"><button type="button" data-set-theme="parchment" aria-label="Parchment" style="--sw:#F5F0E8"></button><button type="button" data-set-theme="obsidian" aria-label="Obsidian" style="--sw:#0A0A0B"></button><button type="button" data-set-theme="lunar" aria-label="Lunar" style="--sw:#0F1729"></button><button type="button" data-set-theme="bone" aria-label="Bone" style="--sw:#FAFAF9"></button></div></div></nav>
 <main><section class="hero"><h1>Scroll something worth knowing.</h1><p class="sub">A reading app for the time you’d lose to a feed. Short histories and interesting facts, one at a time.</p></section>
-<section class="pin" aria-label="The app"><div class="stage"><div class="blooms" aria-hidden="true"><div class="bl c3" data-cl="[[0.3,0.4],[0.72,0.62]]"></div><div class="bl c1" data-cl="[[0.3,0.4],[0.72,0.62]]"></div><div class="bl c2" data-cl="[[0.3,0.4],[0.72,0.62]]"></div><div class="bl c3" data-cl="[[0.3,0.4],[0.72,0.62]]"></div><div class="bl c2" data-cl="[[0.3,0.4],[0.72,0.62]]"></div></div><div class="caps" aria-live="polite"><div class="cap"><b>Open it, and begin.</b><span>No account to make, nothing to set up.</span></div><div class="cap"><b>One idea to a page.</b><span>Each one takes about two minutes.</span></div><div class="cap"><b>Keep the lines worth keeping.</b><span>Highlight a sentence, and it stays in watercolour.</span></div><div class="cap"><b>Then the next.</b><span>Scroll on when you’re ready.</span></div><div class="cap"><b>Choose a Scroll.</b><span>Ten to read now, with more coming soon.</span></div></div>
+<section class="pin" aria-label="The app"><div class="stage"><div class="blooms" aria-hidden="true"><div class="bl c3" data-b="0"></div><div class="bl c1" data-b="1"></div><div class="bl c2" data-b="2"></div><div class="bl c3" data-b="3"></div><div class="bl c2" data-b="4"></div></div><div class="caps" aria-live="polite"><div class="cap"><b>Open it, and begin.</b><span>No account to make, nothing to set up.</span></div><div class="cap"><b>One idea to a page.</b><span>Each one takes about two minutes.</span></div><div class="cap"><b>Keep the lines worth keeping.</b><span>Highlight a sentence, and it stays in watercolour.</span></div><div class="cap"><b>Then the next.</b><span>Scroll on when you’re ready.</span></div><div class="cap"><b>Choose a Scroll.</b><span>Ten to read now, with more coming soon.</span></div></div>
 <div class="ph" role="img" aria-label="The app: its opening page, two pages of the Maps Scroll, then the Library"><div class="st" aria-hidden="true"><span>9:41</span><i></i></div><div class="scr" aria-hidden="true"><div class="strip"><div class="blk cover" data-cap="0"><b>The Scrolls</b><span>One idea to a page.<br>Scroll when you’re ready.</span></div><div class="blk pg" data-cap="1"><div class="bar"><span class="where"><span>Maps</span><span>I Instinct</span></span><span class="mk"><i></i><i></i></span></div>
           <div class="nd"><h3>How animals and taxi drivers remember places</h3>
             <div class="bd"><p><span class="dp">F</span>inding a place and remembering where many places are are separate tasks, and some animals do the second on a scale that has been measured. Clark’s nutcrackers rip seeds out of pine cones, stash them in a pouch under the tongue and carry them off to bury for the winter. Each bird buries tens of thousands of seeds each summer and remembers the locations of most of them. Laboratory work has established that the birds use spatial memory to relocate cached food, and an outdoor aviary experiment showed that they encode the position of the sun as well as landmarks. In the mountains, snowfall, wind and rockslides can alter cues near a cache site, and laboratory tests suggest the birds use large, stable structures as landmarks.</p><p>The brain region involved is the hippocampus, and damage to it disrupts memory for storage sites in food-storing birds. A 1989 study of 52 individuals from 35 species of passerine birds found its volume, relative to brain and body size, was significantly larger in species that store food. The link within the crow family is less settled: a 2013 comparison of five species, including nutcrackers, found only one significant pairwise difference in relative hippocampus volume, between a blue jay and an azure-winged magpie.</p></div>
@@ -260,7 +276,7 @@ window.drawWash=function(h,isAbove){if(h.state!==0)return;h.state="q";h.isAbove=
 window.clearWash=function(h){if(h.state===1)running=false;var k=queue.indexOf(h);if(k>=0)queue.splice(k,1);h.state=0;lightWash(h,0);next()};
 function next(){if(running)return;var h=queue.shift();if(!h)return;
  if(still||(h.isAbove&&h.isAbove())){h.state=2;lightWash(h,1);next();return}
- running=true;h.state=1;var n=h.bands.length,dur=Math.min(900,Math.max(450,n*70)),t0=performance.now()+90;
+ running=true;h.state=1;var T=window.WASH_T||{min:450,max:900,per:70,delay:90},n=h.bands.length,dur=Math.min(T.max,Math.max(T.min,n*T.per)),t0=performance.now()+T.delay;
  (function step(t){if(h.state!==1)return;var p=clamp((t-t0)/dur);lightWash(h,p);
   if(p<1)requestAnimationFrame(step);else{h.state=2;running=false;next()}})(performance.now())}
 // A one-off sweep (captions, list items): not queued.
@@ -269,6 +285,100 @@ window.sweepOnce=function(h,delay,dur){if(h.swept)return;h.swept=1;if(still){lig
 window.unsweep=function(h){h.swept=0;lightWash(h,0)};
 
 document.addEventListener("DOMContentLoaded",function(){mark();bakeBlooms()});
+})();
+</script><script>window.PEN={speed:1.75,minLine:110,lift:35,feather:30,ease:'cubic-bezier(.45,.05,.3,1)',wet:.72,settle:260};
+(function(){
+var FL={wc:[3,.02,.07,4,.05,.8],wc2:[11,.02,.07,4,.05,.8],wcbig:[19,.004,.016,14,.008,2.5]};
+var still=window.STILL,ALL=[],PEN=window.PEN,FEATHER=PEN?PEN.feather:14,T=window.WASH_T||{min:240,max:420,per:34,delay:0};
+window.bakeBlooms=function(){};
+function mark(){var t=document.documentElement.dataset.theme;document.querySelectorAll("[data-set-theme]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.setTheme===t))})}
+window.setTheme=function(t){var r=document.documentElement;if(r.dataset.theme===t)return;r.dataset.theme=t;r.classList.toggle("dark",t==="obsidian"||t==="lunar");mark()};
+
+function wrapIn(root,phrase){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;
+ while((n=w.nextNode())){var i=n.data.indexOf(phrase);if(i<0)continue;var a=n.splitText(i);a.splitText(phrase.length);
+  var f=document.createDocumentFragment(),out=[];a.data.match(/\S+\s*/g).forEach(function(p){var s=document.createElement("span");s.className="ww hw";s.textContent=p;f.appendChild(s);out.push(s)});
+  a.parentNode.replaceChild(f,a);return out}return[]}
+
+window.washMany=function(el,list,filter){
+ el.classList.add("wash-host");var u=el.querySelector(":scope>.wash-under");
+ if(!u){u=document.createElement("div");u.className="wash-under";u.setAttribute("aria-hidden","true");el.insertBefore(u,el.firstChild)}
+ list.forEach(function(h){h.words=wrapIn(el,h.p);h.host=el;h.under=u;h.filter=filter||"wc";h.state=0;h.bands=h.words;ALL.push(h)});
+ return list};
+
+// The highlight's shape, as the app draws it: one band per line, each word's box widened by .1em
+// (.02em top and bottom on the big captions), then the watercolour filter, once, into an image.
+function build(h){make(h,geo(h))}
+function geo(h){
+ var host=h.host,hr=host.getBoundingClientRect(),fs=parseFloat(getComputedStyle(host).fontSize),f=FL[h.filter]||FL.wc,
+  px=.1*fs,py=(h.filter==="wcbig"?.02:.1)*fs,P=Math.ceil(f[3]*1.6+f[5]*2+3),lines=[];
+ h.words.forEach(function(w){[].forEach.call(w.getClientRects(),function(r){if(r.width<1)return;
+  var L=lines[lines.length-1],x0=r.left-hr.left-px,x1=r.right-hr.left+px,y0=r.top-hr.top-py,y1=r.bottom-hr.top+py;
+  if(L&&Math.abs(L.y0-y0)<fs*.3){L.x0=Math.min(L.x0,x0);L.x1=Math.max(L.x1,x1);L.words.push([w,x1])}else lines.push({x0:x0,x1:x1,y0:y0,y1:y1,words:[[w,x1]]})})});
+ return lines.length?{lines:lines,hr:hr,f:f,P:P}:null}
+function make(h,g){if(h.el){h.el.remove();h.el=null}if(!g)return;
+ var lines=g.lines,hr=g.hr,f=g.f,P=g.P;
+ var ox=Math.floor(Math.min.apply(null,lines.map(function(l){return l.x0}))-P),oy=Math.floor(lines[0].y0-P),
+  W=Math.ceil(Math.max.apply(null,lines.map(function(l){return l.x1}))+P)-ox,H=Math.ceil(lines[lines.length-1].y1+P)-oy;
+ var rects=lines.map(function(l){return'<rect x="'+l.x0.toFixed(1)+'" y="'+l.y0.toFixed(1)+'" width="'+(l.x1-l.x0).toFixed(1)+'" height="'+(l.y1-l.y0).toFixed(1)+'"/>'}).join("");
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><filter id="f" filterUnits="userSpaceOnUse" x="'+ox+'" y="'+oy+'" width="'+W+'" height="'+H+'" color-interpolation-filters="sRGB">'+
+  '<feTurbulence type="fractalNoise" baseFrequency="'+f[1]+' '+f[2]+'" numOctaves="2" seed="'+f[0]+'" result="warp"/>'+
+  '<feDisplacementMap in="SourceGraphic" in2="warp" scale="'+f[3]+'" xChannelSelector="R" yChannelSelector="G" result="shape"/>'+
+  '<feTurbulence type="fractalNoise" baseFrequency="'+f[4]+'" numOctaves="3" seed="'+(f[0]+5)+'" result="pool"/>'+
+  '<feColorMatrix in="pool" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 0 0 0 1.55" result="pa"/>'+
+  '<feComposite in="shape" in2="pa" operator="in" result="body"/><feMorphology in="shape" operator="erode" radius="'+f[5]+'" result="inner"/>'+
+  '<feComposite in="shape" in2="inner" operator="out" result="rim"/><feMerge><feMergeNode in="body"/><feMergeNode in="rim"/></feMerge></filter>'+
+  '<g transform="translate('+(-ox)+' '+(-oy)+')" filter="url(#f)" fill="#fff">'+rects+'</g></svg>';
+ var url='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
+ var box=document.createElement("div");box.className="fw";box.style.cssText="left:"+ox+"px;top:"+oy+"px;width:"+W+"px;height:"+H+"px";
+ var col="rgba(var(--h"+h.c+"),var(--h"+h.c+"a))",total=0;h.parts=[];
+ lines.forEach(function(l,i){
+  var top=i?Math.round((lines[i-1].y1+l.y0)/2)-oy:0,bot=i<lines.length-1?Math.round((l.y1+lines[i+1].y0)/2)-oy:H,
+   left=Math.max(0,Math.floor(l.x0-P)-ox),w=Math.min(W,Math.ceil(l.x1+P)-ox)-left+FEATHER;
+  var o=document.createElement("div");o.className="fl";o.style.cssText="left:"+left+"px;top:"+top+"px;width:"+w+"px;height:"+(bot-top)+"px;--fe:"+FEATHER+"px;transform:translateX(-"+w+"px)";
+  var n=document.createElement("div");n.className="fi";n.style.cssText="left:"+(-left)+"px;top:"+(-top)+"px;width:"+W+"px;height:"+H+"px;background:"+col+
+   ";-webkit-mask-image:"+url+";mask-image:"+url+";-webkit-mask-size:"+W+"px "+H+"px;mask-size:"+W+"px "+H+"px;transform:translateX("+w+"px)";
+  o.appendChild(n);box.appendChild(o);h.parts.push({o:o,n:n,w:w,len:l.x1-l.x0,x0:l.x0,words:l.words});total+=l.x1-l.x0});
+ h.len=total;h.under.appendChild(box);h.el=box;h.W=hr.width;
+ if(h.state===2)show(h)}
+
+function show(h){h.el.classList.add("shown");h.words.forEach(function(w){w.style.transitionDelay="0ms";w.classList.add("lit")})}
+function stop(h){(h.anims||[]).forEach(function(a){a.cancel()});h.anims=[]}
+
+// A pen: each line one stroke at the pen's speed, easing in and out, a short lift between lines,
+// and the ink deepening a touch as it lands.
+function sweep(h,delay,dur){if(!h.el)build(h);if(!h.el)return;stop(h);
+ if(still){h.state=2;show(h);return}
+ h.state=1;var t=delay||0,anims=[];
+ if(PEN)anims.push(h.el.animate([{opacity:PEN.wet},{opacity:1}],{duration:PEN.settle+h.len/PEN.speed,delay:t,easing:"ease-out",fill:"both"}));
+ h.parts.forEach(function(p,i){var d=PEN?Math.max(PEN.minLine,(p.len+FEATHER)/PEN.speed):dur*p.len/h.len,opt={duration:d,delay:t,easing:PEN?PEN.ease:"linear",fill:"both"};
+  anims.push(p.o.animate([{transform:"translateX(-"+p.w+"px)"},{transform:"translateX(0)"}],opt));
+  anims.push(p.n.animate([{transform:"translateX("+p.w+"px)"},{transform:"translateX(0)"}],opt));
+  p.words.forEach(function(x){x[0].style.transitionDelay=Math.round(t+d*Math.min(1,(x[1]-p.x0)/p.len)*.85)+"ms";x[0].classList.add("lit")});
+  t+=d+(PEN?PEN.lift:0)});
+ h.anims=anims;var last=anims[anims.length-1];
+ last.onfinish=function(){if(h.anims!==anims)return;h.el.classList.add("shown");stop(h);h.state=2}}
+
+var batch=0,batchAt=0;
+window.drawWash=function(h,isAbove){if(h.state!==0)return;
+ if(still||(isAbove&&isAbove())){if(!h.el)build(h);if(h.el){h.state=2;show(h)}return}
+ var now=performance.now();if(now-batchAt>40){batch=0;batchAt=now}
+ var n=h.words.length;sweep(h,T.delay+90*batch++,Math.min(T.max,Math.max(T.min,n*T.per)))};
+window.clearWash=function(h){stop(h);h.state=0;if(h.el)h.el.classList.remove("shown");h.words.forEach(function(w){w.style.transitionDelay="0ms";w.classList.remove("lit")})};
+window.lightWash=function(h,p){if(p>=1){if(!h.el)build(h);if(h.el){h.state=2;show(h)}}else clearWash(h)};
+window.sweepOnce=function(h,delay,dur){if(h.swept)return;h.swept=1;sweep(h,delay,(dur||700)*.6)};
+window.unsweep=function(h){h.swept=0;clearWash(h)};
+
+// Shapes are made ahead, in spare moments after load, and remade if the text reflows.
+// Read every shape's geometry first and write them all after, so the page lays out once.
+function batchBuild(list){var gs=list.map(geo);list.forEach(function(h,i){make(h,gs[i])})}
+function ahead(){batchBuild(ALL.filter(function(h){return!h.el}))}
+function reflow(){var due=ALL.filter(function(h){return h.el&&(h.fontsStale||Math.abs(h.host.getBoundingClientRect().width-h.W)>.5)});
+ due.forEach(function(h){h.fontsStale=0;stop(h)});batchBuild(due)}
+var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(reflow,120)});
+function warm(){var seen={};[].forEach.call(document.styleSheets,function(sh){try{[].forEach.call(sh.cssRules,function(r){var m=r.cssText&&r.cssText.match(/url\("?([^")]+\.webp)"?\)/);if(m&&!seen[m[1]]){seen[m[1]]=1;new Image().src=m[1]}})}catch(e){}})}
+addEventListener("load",function(){setTimeout(warm,400)});
+document.addEventListener("DOMContentLoaded",function(){mark();var go=function(){setTimeout(ahead,60)};
+ if(document.fonts&&document.fonts.status!=="loaded")document.fonts.ready.then(function(){ALL.forEach(function(h){h.fontsStale=1});reflow();go()});else go()});
 })();
 </script><script>window.CFG={init:function(){
  var HL=washPara(ENG.strip,[{"p": "some animals do the second on a scale that has been measured", "c": 1, "page": 1, "s": "Finding a place and remembering where many places are are separate tasks, and some animals do the second on a scale that has been measured.", "id": 0}, {"p": "Each bird buries tens of thousands of seeds each summer", "c": 2, "page": 1, "keep": 1, "s": "Each bird buries tens of thousands of seeds each summer and remembers the locations of most of them.", "id": 1}, {"p": "was significantly larger in species that store food", "c": 3, "page": 1, "s": "A 1989 study of 52 individuals from 35 species of passerine birds found its volume, relative to brain and body size, was significantly larger in species that store food.", "id": 2}, {"p": "the SR-71 spy plane found one in the stars", "c": 3, "page": 2, "s": "Its weakness is drift, so it needs a second source of position, and the SR-71 spy plane found one in the stars.", "id": 3}, {"p": "which sighted stars through a glass eye on top of the aircraft", "c": 1, "page": 2, "s": "Behind its cockpit sat the NAS-14V2 astro-inertial navigation system, nicknamed R2-D2, which sighted stars through a glass eye on top of the aircraft.", "id": 4}, {"p": "atoms of rubidium are identical and never change", "c": 2, "page": 2, "s": "The springs in a conventional sensor age and warp; atoms of rubidium are identical and never change.", "id": 5}, {"p": "stash them in a pouch under the tongue", "c": 3, "page": 1, "id": 6}, {"p": "they encode the position of the sun as well as landmarks", "c": 1, "page": 1, "id": 7}, {"p": "damage to it disrupts memory for storage sites", "c": 1, "page": 1, "id": 8}, {"p": "holding position to about 300 feet", "c": 2, "page": 2, "id": 9}, {"p": "the interference pattern they form is a fingerprint of the acceleration the atoms felt", "c": 3, "page": 2, "id": 10}, {"p": "from tens of kilometres to tens of metres", "c": 1, "page": 2, "id": 11}]);window.HL=HL;
@@ -327,4 +437,33 @@ document.addEventListener("DOMContentLoaded",function(){
   if(document.fonts)document.fonts.ready.then(layout);setTimeout(layout,500);
 });
 })();
-</script><script>document.addEventListener("click",function(e){var b=e.target.closest("[data-set-theme]");if(b)try{localStorage.setItem("scrolls-theme",b.dataset.setTheme)}catch(x){}});</script></body></html>
+</script><script>(function(){var d=document.getElementById("menu");if(!d||!d.showPopover)return;
+d.setAttribute("popover","manual");
+var EASE="cubic-bezier(.2,.8,.2,1)",anim=null,open=false;
+function W(){return d.getBoundingClientRect().width||320}
+function to(x,ms,done){if(anim)anim.cancel();var from=getComputedStyle(d).transform;
+ anim=d.animate([{transform:from==="none"?"translateX(0)":from},{transform:"translateX("+x+"px)"}],{duration:ms,easing:EASE,fill:"forwards"});
+ d.style.setProperty("--bd",x>=W()-1?0:1);anim.onfinish=function(){d.style.transform="translateX("+x+"px)";anim.cancel();anim=null;done&&done()}}
+function show(){if(!open){open=true;d.style.transform="translateX("+W()+"px)";d.showPopover()}to(0,300)}
+function hide(){if(!open)return;to(W(),240,function(){open=false;d.hidePopover();d.style.transform=""})}
+window.drawerShow=show;window.drawerHide=hide;
+document.querySelectorAll('[popovertarget="menu"]').forEach(function(b){b.removeAttribute("popovertarget");b.removeAttribute("popovertargetaction");
+ b.addEventListener("click",function(e){e.preventDefault();b.classList.contains("close")||open?hide():show()})});
+d.addEventListener("click",function(e){if(e.target!==d)return;var r=d.getBoundingClientRect();if(e.clientX<r.left)hide()});
+addEventListener("keydown",function(e){if(e.key==="Escape")hide()});
+d.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&open)setTimeout(hide,10)});
+// Following the finger.
+var sx=0,sy=0,st=0,mode=null,last=0,lt=0,v=0;
+addEventListener("touchstart",function(e){if(e.touches.length!==1)return;var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=performance.now();mode=null;last=sx;lt=st;v=0;
+ if(open)mode="pend-close";else if(sx>28&&sx<innerWidth-14)mode="pend-open"},{passive:true});
+addEventListener("touchmove",function(e){if(!mode)return;var t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy,now=performance.now();
+ v=(t.clientX-last)/Math.max(1,now-lt);last=t.clientX;lt=now;
+ if(mode.indexOf("pend")===0){if(Math.hypot(dx,dy)<10)return;
+  if(Math.abs(dx)<Math.abs(dy)*.9){mode=null;return}
+  if(mode==="pend-open"&&dx<0){mode="open";open=true;if(anim){anim.cancel();anim=null}d.style.transform="translateX("+W()+"px)";d.showPopover()}
+  else if(mode==="pend-close"&&dx>0){mode="close";if(anim){anim.cancel();anim=null}}else{mode=null;return}}
+ if(e.cancelable)e.preventDefault();var w=W(),x=mode==="open"?Math.max(0,w+dx):Math.max(0,dx);d.style.transform="translateX("+Math.min(w,x)+"px)";d.style.setProperty("--bd",1-Math.min(w,x)/w)},{passive:false});
+addEventListener("touchend",function(){if(mode!=="open"&&mode!=="close"){mode=null;return}
+ var w=W(),m=new DOMMatrix(getComputedStyle(d).transform).m41,dt=performance.now()-st,dxAll=last-sx,
+  flick=dt<300&&Math.abs(dxAll)>40,keep=mode==="open"?(v<-.3||(flick&&dxAll<0)||(v<.3&&m<w*.5)):!(v>.3||(flick&&dxAll>0)||m>w*.5);mode=null;keep?to(0,Math.min(300,Math.max(140,m/1.6))):hide()},{passive:true});
+})();</script><script>document.addEventListener("click",function(e){var b=e.target.closest("[data-set-theme]");if(b)try{localStorage.setItem("scrolls-theme",b.dataset.setTheme)}catch(x){}});</script></body></html>
