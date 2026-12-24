@@ -1,0 +1,178 @@
+/* thinkingandscrolling.com — the site for The Scrolls.
+   Signed off 2026-11-18 (design 2c·2 revised). Obsidian throughout; the phone shows the
+   app in Parchment. Type is the app's own: Fraunces for titles, Source Serif 4 for text.
+   Fonts are self-hosted, so the site makes no requests to anyone else. */
+
+@font-face { font-family: "Fraunces Display"; src: url("/fonts/Fraunces72pt-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Fraunces Display"; src: url("/fonts/Fraunces72pt-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Fraunces Text"; src: url("/fonts/Fraunces9pt-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("/fonts/SourceSerif4-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("/fonts/SourceSerif4-It.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("/fonts/SourceSerif4-Semibold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+
+:root {
+  /* The app's Obsidian theme. */
+  --bg: #0A0A0B;
+  --ink: #F0EDE7;
+  --ink-2: #B8B3A8;
+  --ink-3: #8A857C;
+  --ink-4: #6E6A62;
+  --rule: #2a2826;
+  /* The app's Parchment theme, for the phone's screens. */
+  --parchment: #F5F0E8; --parchment-ink: #1A1613; --parchment-2: #5C4A3E;
+  --display: "Fraunces Display", "Fraunces", Georgia, "Times New Roman", serif;
+  --chrome: "Fraunces Text", "Fraunces", Georgia, serif;
+  --text: "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* Page edges: 20 px on a phone, 32 px on a wide screen. */
+  --side: clamp(20px, 5vw, 32px);
+  color-scheme: dark;
+}
+
+/* Theme chosen from the menu (2026-12-08): the page and the phone take one of the app's
+   four themes. With no choice the page is Obsidian and the phone Parchment, as designed.
+   Small text colours are a step darker (or lighter) than the app's tertiary ink, to pass
+   contrast at web sizes. */
+:root[data-theme="parchment"] { --bg: #F5F0E8; --ink: #1A1613; --ink-2: #5C4A3E; --ink-3: #76665A; --ink-4: #9C8A7A; --rule: #D9C9B0; color-scheme: light; }
+:root[data-theme="obsidian"] { --parchment: #0A0A0B; --parchment-ink: #F0EDE7; --parchment-2: #B8B3A8; }
+:root[data-theme="lunar"] { --bg: #0F1729; --ink: #E8EAF6; --ink-2: #A6ADCB; --ink-3: #8A92B8; --ink-4: #5E6790; --rule: #242C48; --parchment: #0F1729; --parchment-ink: #E8EAF6; --parchment-2: #A6ADCB; }
+:root[data-theme="bone"] { --bg: #FAFAF9; --ink: #0A0A0A; --ink-2: #4A4A48; --ink-3: #6B6B68; --ink-4: #8E8E8B; --rule: #D8D8D4; --parchment: #FAFAF9; --parchment-ink: #0A0A0A; --parchment-2: #4A4A48; color-scheme: light; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 1.125rem; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 3px; border-radius: 2px; }
+
+.col {
+  max-width: 1200px; margin: 0 auto;
+  padding-left: max(var(--side), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--side), env(safe-area-inset-right, 0px));
+}
+
+/* The name at top left; the app's menu mark at top right (2026-12-08). */
+.site-head { padding-top: 28px; display: flex; align-items: center; justify-content: space-between; }
+.site-head .name { font-family: var(--display); font-size: 1.5rem; letter-spacing: -0.005em; }
+
+/* The menu: the app's two hairlines scaled to the web (18 × 1.25 pt → 22 × 1.5 px, 7 px
+   apart) in a 44 px target, opening a panel from the right set like the app's drawer:
+   Support and Privacy at the drawer's place size. A popover: no script; Escape, the ×
+   or a click outside closes it. */
+.mark { margin-right: -11px; width: 44px; height: 44px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; }
+.mark i { display: block; width: 22px; height: 1.5px; background: currentColor; }
+.drawer { inset: 0 0 0 auto; margin: 0; height: 100%; max-height: none; width: min(320px, 82vw); box-sizing: border-box; border: 0; padding: 88px 32px 40px; background: var(--bg); color: var(--ink); box-shadow: -2px 0 32px rgba(0, 0, 0, 0.6); }
+.drawer:popover-open { display: flex; flex-direction: column; gap: 4px; }
+.drawer::backdrop { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.drawer a { font-family: var(--display); font-size: 1.75rem; line-height: 1.2; padding: 8px 0; color: var(--ink-2); }
+.drawer a:hover, .drawer a[aria-current="page"] { color: var(--ink); }
+/* Theme, at the drawer's foot like the app's: four discs, the chosen one ringed. Shown
+   only when the script runs; the site works without it. */
+.themes { display: none; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--rule); align-items: center; justify-content: space-between; }
+.js .themes { display: flex; }
+.themes .label { font-family: var(--chrome); font-size: 1.1875rem; color: var(--ink); }
+.swatches { display: flex; margin-right: -12px; }
+.swatches button { width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.swatches button::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px var(--ink-4); }
+.swatches button[aria-pressed="true"]::before { box-shadow: inset 0 0 0 1px var(--ink-4), 0 0 0 4px var(--bg), 0 0 0 5px var(--ink); }
+.drawer .close { position: absolute; top: 22px; right: 20px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; }
+main { padding-bottom: clamp(112px, 13vw, 176px); }
+
+/* Home. The gaps between headline, subtext, phone and caption are equal as seen
+   (about 56 px at 1280 wide, 38 px on a phone): each margin is corrected for the
+   line-height above and below it and for the phone's 7 px ring. */
+.hero { padding-top: clamp(48px, 7vw, 88px); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.875rem, 7.2vw, 6.25rem); line-height: 1; letter-spacing: -0.025em; margin: 0; max-width: 10em; text-wrap: balance; }
+.hero .sub { margin: clamp(24px, 2.6vw, 36px) 0 0; font-family: var(--display); font-size: clamp(1.3125rem, 2vw, 1.6875rem); line-height: 1.4; color: var(--ink-2); max-width: 22em; text-wrap: balance; }
+.hero .ph { margin-top: clamp(38px, 4.3vw, 58px); width: clamp(300px, 44vw, 660px); max-width: 100%; }
+
+/* The ten Scrolls, one to a line. */
+.scrolls { padding-top: clamp(112px, 13vw, 176px); text-align: center; }
+.scrolls ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-family: var(--display); font-size: clamp(2.125rem, 4.4vw, 3.5rem); line-height: 1.15; }
+
+/* The phone: the app at its real proportions (402 × 874 pt), every size in
+   hundredths of the phone's width so the whole screen scales with it. */
+.ph { container-type: inline-size; aspect-ratio: 402 / 874; position: relative; overflow: hidden; border-radius: 13% / 6%; background: var(--parchment); color: var(--parchment-ink); box-shadow: 0 0 0 7px #2a2826, 0 60px 120px -40px rgba(0, 0, 0, 0.9); text-align: left; }
+.ph .st { position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 13.4cqw; display: flex; align-items: center; justify-content: space-between; padding: 0 8.5cqw 0 10.4cqw; background: var(--parchment); font: 600 4.23cqw -apple-system, "Helvetica Neue", sans-serif; }
+.ph .st i { display: block; width: 6cqw; height: 3cqw; border: 0.37cqw solid currentColor; border-radius: 0.75cqw; }
+.strip { position: absolute; left: 0; top: 0; width: 100%; height: 1000%; animation: roll 33.6s 1.2s infinite both; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+.sc { position: relative; height: 10%; overflow: hidden; padding-top: 13.4cqw; }
+/* A caption page, set like the app's depth pages; high on the screen, because on a laptop
+   only the top of the phone shows above the fold. */
+.cp { padding: 40cqw 9cqw 0; }
+.cp p { margin: 0; font: 400 10.4cqw/1.08 var(--display); letter-spacing: -0.15cqw; color: var(--parchment-ink); text-wrap: balance; }
+.sc .bar { height: 10.9cqw; display: flex; align-items: center; justify-content: space-between; padding: 0 8cqw; font: 400 3.73cqw var(--chrome); color: var(--parchment-2); }
+.sc .where { display: flex; gap: 2.5cqw; }
+.sc .mk { display: flex; flex-direction: column; gap: 1.5cqw; margin-left: auto; color: var(--parchment-ink); }
+.sc .mk i { display: block; width: 4.5cqw; height: 0.31cqw; background: currentColor; }
+.cover { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; text-align: left; padding: 62cqw 8cqw 0; }
+.cover b { font: 400 11.94cqw/1.06 var(--display); letter-spacing: -0.1cqw; }
+.cover span { margin-top: 5.97cqw; font: 400 4.23cqw/1.45 var(--chrome); color: var(--parchment-2); }
+.lib { padding: 10cqw 8cqw 0; }
+.big { font: 400 11.94cqw/1.06 var(--display); letter-spacing: -0.1cqw; }
+.lib ol { list-style: none; margin: 10cqw 0 0; padding: 0; display: flex; flex-direction: column; gap: 4.6cqw; font: 400 6.2cqw/1.2 var(--display); }
+.lib small { display: block; font: 400 3.9cqw var(--chrome); margin-top: 1.2cqw; color: var(--parchment-2); }
+.ctr { position: absolute; left: 8cqw; right: 8cqw; top: 50cqw; }
+.dps { list-style: none; margin: 5.97cqw 0 0; padding: 0; color: var(--parchment-2); }
+.dps li { display: flex; min-height: 10.9cqw; align-items: baseline; font: 400 4.23cqw var(--chrome); }
+.dps span { width: 10cqw; font-size: 3.23cqw; }
+.nd { padding: 6cqw 6cqw 0; }
+.nd h3 { font: 600 5.47cqw/1.3 var(--display); margin: 0; }
+.bd { margin-top: 6cqw; font: 400 4.23cqw/1.65 var(--text); }
+.bd p { margin: 0 0 3cqw; }
+.dp { float: left; font: 600 29.35cqw/0.78 var(--display); margin: 1.74cqw 3cqw 0 -0.5cqw; }
+.fade { position: absolute; left: 0; right: 0; bottom: 0; height: 22cqw; background: linear-gradient(color-mix(in srgb, var(--parchment), transparent 100%), var(--parchment)); }
+
+/* One loop is 33.6 s, after a 1.2 s pause on load. Captions are pages of their own,
+   alternating with the app's screens (2026-12-08, option C): each caption holds 2.2 s, each
+   screen 2.8 s; each move 0.8 s; the return to the top 1.4 s. */
+@keyframes roll {
+  0.00%, 6.55% { transform: translateY(0%); }
+  8.93%, 17.26% { transform: translateY(-10%); }
+  19.64%, 26.19% { transform: translateY(-20%); }
+  28.57%, 36.90% { transform: translateY(-30%); }
+  39.29%, 45.83% { transform: translateY(-40%); }
+  48.21%, 56.55% { transform: translateY(-50%); }
+  58.93%, 65.48% { transform: translateY(-60%); }
+  67.86%, 76.19% { transform: translateY(-70%); }
+  78.57%, 85.12% { transform: translateY(-80%); }
+  87.50%, 95.83% { transform: translateY(-90%); }
+  100% { transform: translateY(0); }
+}
+
+/* Reduce Motion: the phone holds on a reading page. */
+@media (prefers-reduced-motion: reduce) {
+  .strip { animation: none; transform: translateY(-70%); }
+}
+
+/* Text pages: support and privacy. */
+.doc { padding-top: clamp(48px, 7vw, 88px); }
+.measure { max-width: 34em; }
+.doc h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+.doc .lede { font-family: var(--display); font-size: clamp(1.3125rem, 2vw, 1.5625rem); line-height: 1.4; color: var(--ink-2); margin: clamp(24px, 2.6vw, 32px) 0 0; }
+.doc h2 { font-family: var(--display); font-weight: 600; font-size: 1.375rem; line-height: 1.3; margin: 48px 0 0; }
+.doc p { margin: 12px 0 0; color: var(--ink-2); }
+.doc ul { margin: 16px 0 0; padding-left: 0; list-style: none; color: var(--ink-2); }
+/* List markers: a short hairline in the quiet ink, like the menu mark's lines; the text
+   sits on the paragraph margin's indent (2026-12-08). */
+.doc ul li { position: relative; padding-left: 1.5rem; }
+.doc ul li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 0.75rem; height: 1px; background: var(--ink-3); }
+.doc ul li + li { margin-top: 10px; }
+@media (max-width: 600px) {
+          }
+.doc strong { color: var(--ink); font-weight: 600; }
+.doc .address { font-family: var(--display); font-size: clamp(1.125rem, 5.4vw, 1.5rem); color: var(--ink); margin-top: 20px; user-select: all; overflow-wrap: anywhere; }
+.doc .updated { color: var(--ink-3); font-size: 0.9375rem; margin-top: 16px; }
+.doc h1 + .updated { margin-top: clamp(24px, 2.6vw, 32px); }
+.doc .updated + p { margin-top: 28px; }
+
+/* The privacy policy's last section: a reward for reading to the end (2026-12-08). */
+.gift { margin-top: 88px; padding-top: 40px; border-top: 1px solid var(--rule); }
+.gift h2 { margin-top: 0; }
+.inline-address { font-weight: 400; color: var(--ink); user-select: all; overflow-wrap: anywhere; }
+.gift ol { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-direction: column; gap: 24px; }
+.gift li { font-family: var(--display); font-size: 1.125rem; line-height: 1.45; color: var(--ink); }
+.gift li span { display: block; margin-bottom: 4px; font-family: var(--chrome); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+
+/* Line breaks (2026-12-08): no single word left alone on a paragraph's last line, and
+   headings broken into even lines. */
+.doc .lede, .doc h1, .doc h2 { text-wrap: balance; }
+.doc p, .doc li { text-wrap: pretty; }
