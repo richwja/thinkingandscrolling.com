@@ -1,0 +1,319 @@
+<!doctype html><html lang="en-GB" data-theme="parchment"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>The Scrolls (preview M5B)</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="A reading app for the time you’d lose to a feed. Short histories and interesting facts, one idea to a page."><script></script><script>try{var t=localStorage.getItem("scrolls-theme");if(t){document.documentElement.dataset.theme=t;if(t==="obsidian"||t==="lunar")document.documentElement.classList.add("dark")}}catch(e){}</script><link rel="stylesheet" href="/fonts.css"><style>
+:root{--bg:#0A0A0B;--ink:#F0EDE7;--ink-2:#B8B3A8;--ink-3:#8A857C;--rule:#2a2826;--pa:#F5F0E8;--pa-ink:#1A1613;--pa-2:#5C4A3E;--pa-3:#9C8A7A;
+--display:"Fraunces Display",Georgia,serif;--chrome:"Fraunces Text",Georgia,serif;--text:"Source Serif 4",Georgia,serif;--side:clamp(20px,5vw,32px);
+--w1:rgba(168,143,217,.42);--w2:rgba(98,192,187,.42);--w3:rgba(235,194,84,.5);--w4:rgba(227,136,168,.38);--wb:multiply;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:1.125rem;line-height:1.6;transition:background-color .6s,color .6s}
+a{color:inherit;text-decoration:none}
+/* Header: fixed. While the phone is pinned on a narrow screen, the name steps aside and the
+   menu mark sits on a soft disc so it reads over the caption. */
+.hd{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px max(var(--side),env(safe-area-inset-right)) 0 max(var(--side),env(safe-area-inset-left));pointer-events:none}
+.hd>*{pointer-events:auto}
+.hd{transition:background-color .3s,padding .3s}body.scrolled:not(.pinned) .hd{background:linear-gradient(var(--bg) 62%,color-mix(in srgb,var(--bg) 0%,transparent));padding-bottom:28px}
+.hd .name{font:400 1.5rem var(--display);letter-spacing:-.005em;transition:opacity .3s,transform .3s}
+.mark{margin-right:-11px;width:44px;height:44px;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;background:transparent;border:0;padding:0;color:inherit;cursor:pointer;transition:background-color .3s}
+.mark i{display:block;width:22px;height:1.5px;background:currentColor}
+@media (max-width:899px){body.pinned .hd .name{opacity:0;transform:translateY(-8px);pointer-events:none}
+body.pinned .mark{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
+.drawer{inset:0 0 0 auto;margin:0;height:100%;max-height:none;width:min(320px,82vw);border:0;padding:88px 32px 40px;background:var(--bg);color:var(--ink);box-shadow:-2px 0 32px rgba(0,0,0,.4)}
+.drawer:popover-open{display:flex;flex-direction:column;gap:4px}.drawer a{font:400 1.75rem/1.2 var(--display);padding:8px 0;color:var(--ink-2)}
+.hero{min-height:62svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:110px var(--side) 0}
+.hero h1{font:400 clamp(2.875rem,7.2vw,6.25rem)/1 var(--display);letter-spacing:-.025em;margin:0;max-width:10em;text-wrap:balance}
+.hero .sub{margin:clamp(20px,2.4vw,32px) 0 0;font:400 clamp(1.3125rem,2vw,1.6875rem)/1.4 var(--display);color:var(--ink-2);max-width:22em;text-wrap:balance}
+/* The pinned stage. */
+.pin{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:clamp(28px,5vw,80px);padding:0 max(var(--side),4vw)}
+.caps{position:relative;justify-self:end;width:min(100%,400px);height:46svh}
+.cap{position:absolute;left:0;right:0;top:50%;opacity:0;transform:translateY(-38%);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.cap.on{opacity:1;transform:translateY(-50%)}
+.cap b{display:block;font:400 clamp(2rem,3.3vw,3.25rem)/1.06 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.cap>span{display:block;margin-top:18px;font:400 clamp(1.125rem,1.4vw,1.3125rem)/1.45 var(--display);color:var(--ink-2);text-wrap:balance}
+.idx{justify-self:start;list-style:none;margin:0;padding:0;font:400 1.0625rem/1 var(--chrome);color:var(--ink-3)}
+.idx li{padding:9px 0;cursor:pointer;transition:color .3s,transform .3s}.idx li.on{color:var(--ink);transform:translateX(6px)}
+.idx li:hover{color:var(--ink-2)}
+.ph{position:relative;z-index:2;height:min(86svh,900px);width:calc(min(86svh,900px)*402/874);container-type:inline-size;border-radius:13%/6%;overflow:hidden;background:var(--pa);color:var(--pa-ink);box-shadow:0 0 0 7px #2a2826,0 60px 120px -40px rgba(0,0,0,.85);transition:background-color .6s,color .6s}
+@media (max-width:899px){
+ .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:0 var(--side);align-items:start}
+ .caps{justify-self:stretch;width:auto;height:132px;margin-top:max(18px,env(safe-area-inset-top));padding-right:52px}
+ .cap{top:0;transform:translateY(10px)}.cap.on{transform:none}
+ .cap b{font-size:1.75rem}.cap>span{margin-top:8px;font-size:1.0625rem}
+ .caps{opacity:0;transition:opacity .3s}body.pinned .caps{opacity:1}
+ .idx{display:none}
+ .ph{justify-self:center;align-self:start;height:calc(100svh - 176px);width:calc((100svh - 176px)*402/874);max-width:100%}
+}
+/* Inside the phone: sizes in hundredths of the phone's width, as on the site. */
+.ph .st{position:absolute;z-index:3;top:0;left:0;right:0;height:13.4cqw;display:flex;align-items:center;justify-content:space-between;padding:0 8.5cqw 0 10.4cqw;background:var(--pa);font:600 4.23cqw -apple-system,"Helvetica Neue",sans-serif;transition:background-color .6s}
+.ph .st i{display:block;width:6cqw;height:3cqw;border:.37cqw solid currentColor;border-radius:.75cqw}
+.scr{position:absolute;top:13.4cqw;left:0;right:0;bottom:0;overflow:hidden}
+.strip{will-change:transform}
+.blk{position:relative;min-height:204cqw;padding-bottom:6cqw}
+.blk.pg{min-height:0}
+.bar{height:10.9cqw;display:flex;align-items:center;justify-content:space-between;padding:0 8cqw;font:400 3.73cqw var(--chrome);color:var(--pa-2)}
+.where{display:flex;gap:2.5cqw}.mk{display:flex;flex-direction:column;gap:1.5cqw;margin-left:auto;color:var(--pa-ink)}.mk i{display:block;width:4.5cqw;height:.31cqw;background:currentColor}
+.cover{display:flex;flex-direction:column;padding:62cqw 8cqw 0}
+.cover b{font:400 11.94cqw/1.06 var(--display);letter-spacing:-.1cqw}.cover span{margin-top:5.97cqw;font:400 4.23cqw/1.45 var(--chrome);color:var(--pa-2)}
+.big{font:400 9.95cqw/1.06 var(--display);letter-spacing:-.1cqw}
+.lib{padding:8cqw 8cqw 0}.sh{margin-top:8.5cqw;font:400 4.23cqw var(--chrome);color:var(--pa-2)}
+.lib ol{list-style:none;margin:1cqw 0 0;padding:0;font:400 8.96cqw/1.31 var(--display);letter-spacing:-.15cqw}
+.lib small{display:block;font:400 4.23cqw/1.2 var(--chrome);color:var(--pa-2);letter-spacing:0;margin:-.5cqw 0 2.4cqw}
+.sh.cs{margin-top:10cqw}.runs{margin-top:3.5cqw}.runs p{margin:0 0 4.5cqw;font:400 4.73cqw/1.62 var(--chrome);color:var(--pa-3)}.runs b{font-weight:400;color:var(--pa-2)}
+.ctr{padding:44cqw 8cqw 0}.dps{list-style:none;margin:5.97cqw 0 0;padding:0;color:var(--pa-2)}
+.dps li{display:flex;min-height:10.9cqw;align-items:baseline;font:400 4.23cqw var(--chrome)}.dps span{width:10cqw;font-size:3.23cqw}
+.nd{padding:6cqw 6cqw 0}.nd h3{font:600 5.47cqw/1.3 var(--display);margin:0}
+.bd{margin-top:6cqw;font:400 4.23cqw/1.65 var(--text)}.bd p{margin:0 0 3cqw}
+.dp{float:left;font:600 29.35cqw/.78 var(--display);margin:1.74cqw 3cqw 0 -.5cqw}
+.mkr{display:inline-block;width:0;height:0}
+.hlp{padding:8cqw 8cqw 0}.grp{margin:8cqw 0 2cqw;font:400 4.23cqw var(--chrome);color:var(--pa-2)}
+.hlp blockquote{margin:0 0 4cqw;font:400 5.2cqw/1.45 var(--text)}
+/* After the phone. */
+.after{padding:clamp(96px,12vw,160px) var(--side) 0;text-align:center}
+.after ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font:400 clamp(2.125rem,4.4vw,3.5rem)/1.15 var(--display)}
+.foot{display:flex;justify-content:center;gap:28px;padding:clamp(96px,10vw,140px) var(--side) 56px;font:400 1.0625rem var(--chrome);color:var(--ink-3)}
+/* Washes (from the Colour tab's script). */
+.wash-host{position:relative;isolation:isolate}
+.wash-under{position:absolute;inset:0;margin:0!important;color:transparent!important;z-index:-1;pointer-events:none;mix-blend-mode:var(--wb)}
+.wash-under .dp{color:transparent}
+.wash-under .ww{background-image:linear-gradient(var(--wc),var(--wc));background-repeat:no-repeat;background-size:100% 100%;padding:.1em .1em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cap .wash-under .ww,.after .wash-under .ww,.hero .wash-under .ww{padding:.02em .1em;margin:0 -.1em}
+@media (prefers-reduced-motion:reduce){.cap,.idx li{transition:none}}
+
+html{--ba:.62}
+html[data-theme="parchment"]{--bg:#F4EFE7;--ink:#1A1613;--ink-2:#5C4A3E;--ink-3:#76665A;--ink-4:#9C8A7A;--rule:#DDD0BC;--pa:#F5F0E8;--pa-ink:#1A1613;--pa-2:#5C4A3E;--pa-3:#9C8A7A;
+ --h1:235,194,84;--h1a:.55;--h2:227,136,168;--h2a:.46;--h3:168,143,217;--h3a:.5;--wb:multiply;color-scheme:light}
+html[data-theme="bone"]{--bg:#F7F7F5;--ink:#0A0A0A;--ink-2:#4A4A48;--ink-3:#6B6B68;--ink-4:#8E8E8B;--rule:#DCDCD8;--pa:#FAFAF9;--pa-ink:#0A0A0A;--pa-2:#4A4A48;--pa-3:#8E8E8B;
+ --h1:91,164,207;--h1a:.46;--h2:242,167,106;--h2a:.5;--h3:108,191,146;--h3a:.46;--wb:multiply;color-scheme:light}
+html[data-theme="obsidian"]{--bg:#0A0A0B;--ink:#F0EDE7;--ink-2:#B8B3A8;--ink-3:#8A857C;--ink-4:#5E5A54;--rule:#2A2826;--pa:#0A0A0B;--pa-ink:#F0EDE7;--pa-2:#B8B3A8;--pa-3:#7A766E;
+ --h1:180,83,127;--h2:110,76,171;--h3:86,165,165}
+html[data-theme="lunar"]{--bg:#0F1729;--ink:#E8EAF6;--ink-2:#A6ADCB;--ink-3:#8A92B8;--ink-4:#5E6790;--rule:#242C48;--pa:#0F1729;--pa-ink:#E8EAF6;--pa-2:#A6ADCB;--pa-3:#6E77A0;
+ --h1:75,92,192;--h2:127,82,136;--h3:48,145,145}
+html.dark{--h1a:.9;--h2a:.9;--h3a:.9;--ba:.5;--wb:normal;color-scheme:dark}
+body{transition:background-color .5s,color .5s;overflow-x:clip}
+/* Blooms: painted images, crossfaded. */
+.bl{position:absolute;inset:-10%;opacity:0;transition:opacity 1.1s ease;background-size:100% 100%;background-repeat:no-repeat}
+.bl.on{opacity:1}.bl.c1{--c:var(--h1)}.bl.c2{--c:var(--h2)}.bl.c3{--c:var(--h3)}
+.blooms{pointer-events:none;transition:opacity .3s}.blooms.swap{opacity:0}
+/* Washed words turn white on dark themes, as in the app. */
+.hw{transition:color .25s}html.dark .hw.lit{color:#fff}
+/* Drawer, with the Theme discs at its foot (as on the signed-off site and in the app). */
+.drawer{background:var(--bg);color:var(--ink)}
+.drawer::backdrop{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.drawer .close{position:absolute;top:22px;right:20px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:var(--ink);cursor:pointer}
+.themes{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:20px;border-top:1px solid var(--rule)}
+.themes .label{font:400 1.1875rem var(--chrome);color:var(--ink)}
+.swatches{display:flex;margin-right:-12px}
+.swatches button{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.swatches button::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px var(--ink-4);transition:box-shadow .25s}
+.swatches button[aria-pressed="true"]::before{box-shadow:inset 0 0 0 1px var(--ink-4),0 0 0 4px var(--bg),0 0 0 5px var(--ink)}
+.swatches button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:50%}
+
+.m{max-width:600px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+.blooms{position:fixed;inset:0;z-index:0}
+.m .hero{min-height:auto;padding:132px 0 8px;align-items:flex-start;text-align:left}.m .hero h1{font-size:clamp(2.75rem,11vw,3.75rem)}
+.sec{padding-top:clamp(88px,16vh,140px)}
+.say b{display:block;font:400 2rem/1.08 var(--display);letter-spacing:-.02em;text-wrap:balance;width:fit-content}
+.say>span{display:block;margin-top:10px;font:400 1.125rem/1.45 var(--display);color:var(--ink-2)}
+/* The app's pages, set at reading size without the phone. */
+.m .nd{padding:0}.m .nd h3{font:600 1.375rem/1.3 var(--display);margin:0;color:var(--pa-ink)}
+.m .bd{margin-top:20px;font:400 1.125rem/1.66 var(--text)}.m .bd p{margin:0 0 .9em}
+.m .dp{font-size:6.95em;line-height:.78;margin:.06em .07em 0 -.02em}
+.m .bar{height:auto;padding:0 0 14px;font:400 .9375rem var(--chrome);color:var(--ink-3);justify-content:flex-start}.m .bar .mk{display:none}
+.ten{list-style:none;margin:18px 0 0;padding:0;font:400 2.375rem/1.18 var(--display);letter-spacing:-.02em}
+.ten li{width:fit-content}
+.soon h2{font:400 1.125rem var(--chrome);color:var(--ink-2);margin:56px 0 16px}
+.soon p{margin:0 0 12px;font:400 1.125rem/1.6 var(--chrome);color:var(--ink-3)}.soon p b{font-weight:400;color:var(--ink)}
+body.scrolled:not(.pinned) .hd{background:linear-gradient(var(--bg) 50%,color-mix(in srgb,var(--bg) 70%,transparent) 72%,color-mix(in srgb,var(--bg) 0%,transparent));padding-bottom:60px}
+.m{padding-bottom:120px}
+
+.m .panel{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 64px;box-sizing:border-box}
+.m .panel.hero{align-items:flex-start;text-align:left}
+.m .panel.hero h1{font-size:clamp(3rem,12.5vw,4rem);line-height:1.02}
+.m .panel.hero .sub{margin-top:18px;font-size:1.1875rem}
+.panel .say b{font-size:clamp(2.5rem,11vw,3.25rem);line-height:1.04}
+.panel .say>span{margin-top:16px;font-size:1.1875rem}
+.screen{padding:24px 0 72px}
+.screen .sh{font:400 .9375rem var(--chrome);color:var(--ink-3);margin:0 0 4px}
+.screen .ten{margin-top:0}
+
+.blooms{-webkit-mask-image:linear-gradient(transparent 0,#000 calc(env(safe-area-inset-top) + 110px),#000 calc(100% - 170px),transparent 100%);mask-image:linear-gradient(transparent 0,#000 calc(env(safe-area-inset-top) + 110px),#000 calc(100% - 170px),transparent 100%)}
+.chin{position:fixed;left:0;right:0;bottom:0;height:calc(96px + env(safe-area-inset-bottom));z-index:20;pointer-events:none;background-image:linear-gradient(color-mix(in srgb,var(--bg) 0%,transparent),color-mix(in srgb,var(--bg) 70%,transparent) 55%,var(--bg))}
+body.scrolled:not(.pinned) .hd{background:none;padding-bottom:0}
+.hd::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:calc(100% + 64px);opacity:var(--hdA,0);pointer-events:none;background-image:linear-gradient(var(--bg) 0,color-mix(in srgb,var(--bg) 88%,transparent) 38%,color-mix(in srgb,var(--bg) 45%,transparent) 70%,color-mix(in srgb,var(--bg) 0%,transparent))}
+.screen .sh,.soon h2{font:400 1.5rem/1.2 var(--display);letter-spacing:-.01em;color:var(--ink-2)}
+.screen .sh{margin:0 0 18px}.soon h2{margin:72px 0 18px}
+
+.hd::before{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+</style></head><body data-hide="0">
+<header class="hd"><a class="name" href="/">The Scrolls</a><button class="mark" type="button" popovertarget="menu" aria-label="Menu"><i></i><i></i></button></header><nav class="drawer" id="menu" popover aria-label="Menu"><button class="close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu"><svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><a href="/support/">Support</a><a href="/privacy/">Privacy</a><div class="themes" role="group" aria-label="Theme"><span class="label">Theme</span><div class="swatches"><button type="button" data-set-theme="parchment" aria-label="Parchment" style="--sw:#F5F0E8"></button><button type="button" data-set-theme="obsidian" aria-label="Obsidian" style="--sw:#0A0A0B"></button><button type="button" data-set-theme="lunar" aria-label="Lunar" style="--sw:#0F1729"></button><button type="button" data-set-theme="bone" aria-label="Bone" style="--sw:#FAFAF9"></button></div></div></nav>
+<div class="blooms" aria-hidden="true"><div class="bl c3" data-cl="[[0.78,0.2],[0.2,0.86]]"></div><div class="bl c1" data-cl="[[0.2,0.24],[0.8,0.8]]"></div><div class="bl c2" data-cl="[[0.82,0.3],[0.25,0.75]]"></div><div class="bl c3" data-cl="[[0.2,0.2],[0.75,0.85]]"></div><div class="bl c2" data-cl="[[0.8,0.25],[0.2,0.8]]"></div></div>
+<main class="m"><section class="panel hero" data-bloom="0"><h1>Scroll something worth knowing.</h1><p class="sub">A reading app for the time you’d lose to a feed. Short histories and interesting facts, one at a time.</p></section><section class="panel" data-bloom="1"><div class="say"><b data-key="One idea" data-c="3">One idea to a page.</b><span>Each one takes about two minutes.</span></div></section><section class="screen" data-bloom="1"><div class="bar"><span class="where"><span>Maps</span><span>I Instinct</span></span><span class="mk"><i></i><i></i></span></div>
+          <div class="nd"><h3>How animals and taxi drivers remember places</h3>
+            <div class="bd"><p><span class="dp">F</span>inding a place and remembering where many places are are separate tasks, and some animals do the second on a scale that has been measured. Clark’s nutcrackers rip seeds out of pine cones, stash them in a pouch under the tongue and carry them off to bury for the winter. Each bird buries tens of thousands of seeds each summer and remembers the locations of most of them. Laboratory work has established that the birds use spatial memory to relocate cached food, and an outdoor aviary experiment showed that they encode the position of the sun as well as landmarks. In the mountains, snowfall, wind and rockslides can alter cues near a cache site, and laboratory tests suggest the birds use large, stable structures as landmarks.</p><p>The brain region involved is the hippocampus, and damage to it disrupts memory for storage sites in food-storing birds. A 1989 study of 52 individuals from 35 species of passerine birds found its volume, relative to brain and body size, was significantly larger in species that store food. The link within the crow family is less settled: a 2013 comparison of five species, including nutcrackers, found only one significant pairwise difference in relative hippocampus volume, between a blue jay and an azure-winged magpie.</p></div>
+          </div>
+          </section><section class="panel" data-bloom="2"><div class="say"><b data-key="worth keeping." data-c="1">Keep the lines worth keeping.</b><span>Highlight a sentence, and it stays in watercolour.</span></div></section><section class="screen" data-bloom="2"><div class="bar"><span class="where"><span>Maps</span><span>VIII Position</span></span><span class="mk"><i></i><i></i></span></div>
+          <div class="nd"><h3>Navigating without satellites</h3>
+            <div class="bd"><p><span class="dp">T</span>he oldest alternative to satellite navigation is inertial navigation: accelerometers record every change in a vehicle’s motion, and its position is reckoned forward from a known start. Its weakness is drift, so it needs a second source of position, and the SR-71 spy plane found one in the stars. Behind its cockpit sat the NAS-14V2 astro-inertial navigation system, nicknamed R2-D2, which sighted stars through a glass eye on top of the aircraft. With a clear sky it locked onto them within two minutes of leaving the hangar, by day or by night, and used each fix to correct its inertial platform, holding position to about 300 feet. It was the first automated star tracker on an aircraft, and it let crews photograph a target anywhere in the world while flying at 2,200 miles an hour.</p><p>Quantum sensors attack the drift itself. In an atom interferometer, a cloud of atoms is cooled to near absolute zero and laser pulses split each atom’s matter wave into two paths and then bring them back together; the interference pattern they form is a fingerprint of the acceleration the atoms felt. A device built at the University of Colorado holds tens of thousands of rubidium atoms with six lasers as thin as a human hair and measures acceleration in three directions. The springs in a conventional sensor age and warp; atoms of rubidium are identical and never change. In 2024 Boeing and AOSense flew a quantum inertial system for four hours without GPS, and Boeing says such sensors could cut the error after a long flight from tens of kilometres to tens of metres.</p></div>
+          </div>
+          </section><section class="panel" data-bloom="3"><div class="say"><b data-key="Choose" data-c="2">Choose a Scroll.</b><span>Ten to read now, with more coming soon.</span></div></section><section class="screen" data-bloom="3"><div class="sh">Season One</div><ol class="ten big"><li>Metals</li><li>Timekeeping</li><li>Colour</li><li>Factories</li><li>Glass</li><li>Maps</li><li>Paper</li><li>Salt</li><li>Water</li><li>Wine</li></ol><div class="soon"><h2>Coming Soon</h2><p><b>Science</b> The atom, Particles, Quantum, Dark matter, Gravity, Light and lasers, Electricity, Chemicals</p><p><b>Life and medicine</b> DNA, The brain, Fossils, Trees, Early medicine, Antibiotics, Oncology, Poison, Biotechnology</p><p><b>Machines</b> Steam engines, Piston engines, Jet engines, Rockets, Trains, Ships, Early computing</p><p><b>Materials</b> Ceramics, Concrete, Plastics, Silk, Gemstones, Mining, Oil, Spices, Gunpowder</p><p><b>Art and ideas</b> Impressionism, Modernism, Early photography, Gardens, Landscape architecture, Utopias</p><p><b>Power</b> Castles, Sieges, Invasions, Diplomacy, Propaganda, Censorship, Totalitarianism</p><p><b>Crime and secrets</b> Heists, Forgery, Smuggling, Spycraft, Ciphers, Treasure, Escapes, Cults, Serial killers</p><p><b>Places</b> Lost cities, Voyages, Rivers, Tunnels, Borders</p></div></section></main>
+<script>// Watercolour washes for the website mock-ups: the app's approach in HTML. A copy of the
+// paragraph sits under the text with transparent letters; the highlighted words in the copy get a
+// pigment band, and an SVG filter wobbles its edge, pools the pigment and leaves a dried rim.
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function filters() {
+    var f = function (id, seed, wx, wy, scale, pool, erode) {
+      return '<filter id="' + id + '" x="-4%" y="-30%" width="108%" height="160%" color-interpolation-filters="sRGB">' +
+        '<feTurbulence type="fractalNoise" baseFrequency="' + wx + ' ' + wy + '" numOctaves="2" seed="' + seed + '" result="warp"/>' +
+        '<feDisplacementMap in="SourceGraphic" in2="warp" scale="' + scale + '" xChannelSelector="R" yChannelSelector="G" result="shape"/>' +
+        '<feTurbulence type="fractalNoise" baseFrequency="' + pool + '" numOctaves="3" seed="' + (seed + 5) + '" result="pool"/>' +
+        '<feColorMatrix in="pool" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 0 0 0 1.55" result="pa"/>' +
+        '<feComposite in="shape" in2="pa" operator="in" result="body"/>' +
+        '<feMorphology in="shape" operator="erode" radius="' + erode + '" result="inner"/>' +
+        '<feComposite in="shape" in2="inner" operator="out" result="rim"/>' +
+        '<feMerge><feMergeNode in="body"/><feMergeNode in="rim"/></feMerge></filter>';
+    };
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("width", "0"); svg.setAttribute("height", "0");
+    svg.style.position = "absolute";
+    svg.innerHTML = f("wc", 3, 0.02, 0.07, 4, 0.05, 0.8) + f("wc2", 11, 0.02, 0.07, 4, 0.05, 0.8) +
+      f("wcbig", 19, 0.004, 0.016, 14, 0.008, 2.5);
+    document.body.appendChild(svg);
+  }
+
+  // Wraps each word of `phrase` (inside `root`) in a span; returns the spans.
+  function wrap(root, phrase) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), node;
+    while ((node = walker.nextNode())) {
+      var i = node.data.indexOf(phrase);
+      if (i < 0) continue;
+      var after = node.splitText(i); after.splitText(phrase.length);
+      var parts = phrase.match(/\S+\s*/g), spans = [], frag = document.createDocumentFragment();
+      parts.forEach(function (p) { var s = document.createElement("span"); s.className = "ww"; s.textContent = p; frag.appendChild(s); spans.push(s); });
+      after.parentNode.replaceChild(frag, after);
+      return spans;
+    }
+    return [];
+  }
+
+  // Lays a wash under `phrase` in element `el`. opts: colour (1–4), filter.
+  window.wash = function (el, phrase, opts) {
+    opts = opts || {};
+    var words = wrap(el, phrase);
+    el.classList.add("wash-host");
+    var under = el.cloneNode(true);
+    under.classList.remove("wash-host"); under.classList.add("wash-under");
+    under.removeAttribute("id"); under.setAttribute("aria-hidden", "true");
+    under.querySelectorAll(".wash-under").forEach(function (u) { u.remove(); });
+    under.style.filter = "url(#" + (opts.filter || "wc") + ")";
+    el.insertBefore(under, el.firstChild);
+    var bands = Array.prototype.slice.call(under.querySelectorAll(".ww"))
+      .filter(function (b) { return words.some(function (w) { return w.textContent === b.textContent; }); });
+    var k = opts.colour || 1;
+    bands.forEach(function (b) { b.style.setProperty("--wc", "var(--w" + k + ")"); });
+    return { bands: bands, words: words, colour: k };
+  };
+
+  // Sweeps a wash in, word by word. start/hold are fractions of `period` ms (looping), or plain
+  // once-only timing when period is 0.
+  window.sweep = function (w, o) {
+    var n = w.bands.length, total = o.duration || 1400, per = total / n;
+    w.bands.forEach(function (b, i) {
+      if (!o.period) {
+        b.animate([{ backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%" }],
+          { duration: per, delay: (o.delay || 0) + i * per, fill: "both", easing: "linear" });
+        return;
+      }
+      var a = o.start + (i * per) / o.period, z = a + per / o.period;
+      b.animate([
+        { backgroundSize: "0% 100%", offset: 0 }, { backgroundSize: "0% 100%", offset: a },
+        { backgroundSize: "100% 100%", offset: z }, { backgroundSize: "100% 100%", offset: o.end },
+        { backgroundSize: "0% 100%", offset: Math.min(o.end + 0.001, 1) }, { backgroundSize: "0% 100%", offset: 1 }
+      ], { duration: o.period, delay: o.lead || 0, iterations: Infinity, easing: "linear" });
+    });
+  };
+
+  document.addEventListener("DOMContentLoaded", filters);
+})();
+</script><script>
+(function(){
+var DARK={obsidian:1,lunar:1};
+window.clamp=window.clamp||function(x){return x<0?0:x>1?1:x};
+window.fill=window.fill||function(bands,p){var n=bands.length;bands.forEach(function(b,i){b.style.backgroundSize=(clamp(p*n-i)*100).toFixed(1)+"% 100%"})};
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches;window.STILL=still;
+
+// Blooms: soft blots of the pigment, scattered in two clusters, painted once per theme.
+function rnd(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+window.bakeBlooms=function(){document.querySelectorAll(".bl").forEach(function(el,k){
+ var cs=getComputedStyle(el),rgb=cs.getPropertyValue("--c").trim(),a=parseFloat(cs.getPropertyValue("--ba"))||.6;if(!rgb)return;
+ var W=480,H=320,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d"),r=rnd(+(el.dataset.seed||k+3)*7919);
+ var cl=JSON.parse(el.dataset.cl||"[[.3,.4],[.72,.62]]");
+ for(var i=0;i<54;i++){var c=cl[i%cl.length],cx=(c[0]+(r()-.5)*.36)*W,cy=(c[1]+(r()-.5)*.4)*H,rad=(18+70*r()*r()+22*r())*4/3,al=a*(.1+.22*r());
+  var g=x.createRadialGradient(cx,cy,0,cx,cy,rad);g.addColorStop(0,"rgba("+rgb+","+al.toFixed(3)+")");g.addColorStop(.6,"rgba("+rgb+","+(al*.45).toFixed(3)+")");g.addColorStop(1,"rgba("+rgb+",0)");x.fillStyle=g;x.fillRect(0,0,W,H)}
+ el.style.backgroundImage="url("+cv.toDataURL()+")"})};
+
+function mark(){var t=document.documentElement.dataset.theme;document.querySelectorAll("[data-set-theme]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.setTheme===t))})}
+window.setTheme=function(t){var r=document.documentElement,b=document.querySelector(".blooms");if(r.dataset.theme===t)return;
+ if(b)b.classList.add("swap");setTimeout(function(){r.dataset.theme=t;r.classList.toggle("dark",!!DARK[t]);mark();bakeBlooms();setTimeout(function(){if(b)b.classList.remove("swap")},40)},b?200:0)};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-set-theme]");if(b)setTheme(b.dataset.setTheme)});
+
+// Several highlights in one paragraph: wrap every phrase first, then one copy underneath.
+function wrapIn(root,phrase){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;
+ while((n=w.nextNode())){var i=n.data.indexOf(phrase);if(i<0)continue;var a=n.splitText(i);a.splitText(phrase.length);
+  var f=document.createDocumentFragment(),out=[];a.data.match(/\S+\s*/g).forEach(function(p){var s=document.createElement("span");s.className="ww";s.textContent=p;f.appendChild(s);out.push(s)});
+  a.parentNode.replaceChild(f,a);return out}return[]}
+window.washMany=function(el,list,filter){
+ list.forEach(function(h){h.words=wrapIn(el,h.p);h.words.forEach(function(w){w.dataset.h=h.id})});
+ el.classList.add("wash-host");var u=el.cloneNode(true);u.classList.remove("wash-host");u.classList.add("wash-under");u.setAttribute("aria-hidden","true");u.removeAttribute("id");
+ u.style.filter="url(#"+(filter||"wc")+")";el.insertBefore(u,el.firstChild);
+ list.forEach(function(h){h.words.forEach(function(w){w.classList.add("hw")});h.state=0;
+  h.bands=[].slice.call(u.querySelectorAll('.ww[data-h="'+h.id+'"]'));
+  h.bands.forEach(function(b){b.style.setProperty("--wc","rgba(var(--h"+h.c+"),var(--h"+h.c+"a))")});fill(h.bands,0)});
+ return list};
+window.washPara=function(root,list){var paras=[];list.forEach(function(h){var p=[].find.call(root.querySelectorAll("p"),function(x){return x.textContent.indexOf(h.p)>=0});if(!p)return;
+ var g=paras.filter(function(x){return x.el===p})[0];if(!g){g={el:p,list:[]};paras.push(g)}g.list.push(h)});
+ paras.forEach(function(g,i){washMany(g.el,g.list,root.dataset.filter||(i%2?"wc2":"wc"))});return list.filter(function(h){return h.words&&h.words.length})};
+window.lightWash=function(h,p){fill(h.bands,p);var n=h.words.length;h.words.forEach(function(w,i){w.classList.toggle("lit",p*n-i>.5)})};
+
+// Drawing: one at a time, word by word, like a finger; one already out of sight is laid at once.
+var queue=[],running=false;
+window.drawWash=function(h,isAbove){if(h.state!==0)return;h.state="q";h.isAbove=isAbove;queue.push(h);next()};
+window.clearWash=function(h){if(h.state===1)running=false;var k=queue.indexOf(h);if(k>=0)queue.splice(k,1);h.state=0;lightWash(h,0);next()};
+function next(){if(running)return;var h=queue.shift();if(!h)return;
+ if(still||(h.isAbove&&h.isAbove())){h.state=2;lightWash(h,1);next();return}
+ running=true;h.state=1;var T=window.WASH_T||{min:450,max:900,per:70,delay:90},n=h.bands.length,dur=Math.min(T.max,Math.max(T.min,n*T.per)),t0=performance.now()+T.delay;
+ (function step(t){if(h.state!==1)return;var p=clamp((t-t0)/dur);lightWash(h,p);
+  if(p<1)requestAnimationFrame(step);else{h.state=2;running=false;next()}})(performance.now())}
+// A one-off sweep (captions, list items): not queued.
+window.sweepOnce=function(h,delay,dur){if(h.swept)return;h.swept=1;if(still){lightWash(h,1);return}var t0=performance.now()+(delay||0);
+ (function step(t){var p=clamp((t-t0)/(dur||700));lightWash(h,p);if(p<1&&h.swept)requestAnimationFrame(step)})(performance.now())};
+window.unsweep=function(h){h.swept=0;lightWash(h,0)};
+
+document.addEventListener("DOMContentLoaded",function(){mark();bakeBlooms()});
+})();
+</script><script>window.HL_AT=.82;window.HL_CLEAR=.97;window.WASH_T={min:240,max:420,per:34,delay:0};
+document.addEventListener("DOMContentLoaded",function(){
+ var blooms=[].slice.call(document.querySelectorAll(".bl"));
+ // Everything is driven from the scroll position, against positions measured on load and on
+ // resize (no IntersectionObserver: the same in every browser and inside the review frames).
+ var secs=[].slice.call(document.querySelectorAll("[data-bloom]")).map(function(el){return{el:el,i:+el.dataset.bloom}});
+ var caps=[].map.call(document.querySelectorAll(".say b[data-key]"),function(b){return{el:b,w:washMany(b,[{p:b.dataset.key,c:+b.dataset.c,id:"k"}],"wcbig")[0]}});
+ var HL=washPara(document.querySelector("main"),[{"p": "some animals do the second on a scale that has been measured", "c": 1, "page": 1, "s": "Finding a place and remembering where many places are are separate tasks, and some animals do the second on a scale that has been measured.", "id": 0}, {"p": "Each bird buries tens of thousands of seeds each summer", "c": 2, "page": 1, "keep": 1, "s": "Each bird buries tens of thousands of seeds each summer and remembers the locations of most of them.", "id": 1}, {"p": "was significantly larger in species that store food", "c": 3, "page": 1, "s": "A 1989 study of 52 individuals from 35 species of passerine birds found its volume, relative to brain and body size, was significantly larger in species that store food.", "id": 2}, {"p": "the SR-71 spy plane found one in the stars", "c": 3, "page": 2, "s": "Its weakness is drift, so it needs a second source of position, and the SR-71 spy plane found one in the stars.", "id": 3}, {"p": "which sighted stars through a glass eye on top of the aircraft", "c": 1, "page": 2, "s": "Behind its cockpit sat the NAS-14V2 astro-inertial navigation system, nicknamed R2-D2, which sighted stars through a glass eye on top of the aircraft.", "id": 4}, {"p": "atoms of rubidium are identical and never change", "c": 2, "page": 2, "s": "The springs in a conventional sensor age and warp; atoms of rubidium are identical and never change.", "id": 5}, {"p": "stash them in a pouch under the tongue", "c": 3, "page": 1, "id": 6}, {"p": "they encode the position of the sun as well as landmarks", "c": 1, "page": 1, "id": 7}, {"p": "damage to it disrupts memory for storage sites", "c": 1, "page": 1, "id": 8}, {"p": "holding position to about 300 feet", "c": 2, "page": 2, "id": 9}, {"p": "the interference pattern they form is a fingerprint of the acceleration the atoms felt", "c": 3, "page": 2, "id": 10}, {"p": "from tens of kilometres to tens of metres", "c": 1, "page": 2, "id": 11}]);
+ var tens=window.TENWASH?[].map.call(document.querySelectorAll(".ten.big li"),function(li,i){return{el:li,w:washMany(li,[{p:li.textContent,c:1+i%3,id:"t"}],"wcbig")[0]}}):[];
+ function y(el){return el.getBoundingClientRect().top+scrollY}
+ var lastH=0;
+ function measure(){lastH=document.documentElement.scrollHeight;secs.forEach(function(s){s.top=y(s.el);s.bottom=s.top+s.el.offsetHeight});caps.forEach(function(c){c.top=y(c.el)});tens.forEach(function(t){t.top=y(t.el)});
+  HL.forEach(function(h){var a=h.words[0].getBoundingClientRect(),b=h.words[h.words.length-1].getBoundingClientRect();h.top=a.top+scrollY;h.bottom=b.bottom+scrollY;h.isAbove=function(){return h.bottom<scrollY}});tick()}
+ var on=-1,ticking=false;
+ function tick(){ticking=false;if(document.documentElement.scrollHeight!==lastH)return measure();var t=scrollY,H=innerHeight,mid=t+H*.5;document.body.classList.toggle("scrolled",t>40);
+  var cur=-1;secs.forEach(function(s){if(s.top<=mid&&mid<s.bottom)cur=s.i});if(cur<0&&secs.length&&mid>=secs[secs.length-1].bottom)cur=secs[secs.length-1].i;
+  if(cur!==on){on=cur;blooms.forEach(function(b,j){b.classList.toggle("on",j===cur)})}
+  caps.forEach(function(c){if(c.top<t+H*.78)sweepOnce(c.w,150,700)});
+  // A highlight draws once its first line rises above 65% of the screen, and clears below 85%.
+  var at=window.HL_AT||.65,clr=window.HL_CLEAR||.85;HL.forEach(function(h){if(h.top<t+H*at&&h.state===0)drawWash(h,h.isAbove);else if(h.top>t+H*clr&&h.state!==0)clearWash(h)});
+  tens.forEach(function(x){if(x.top<t+H*.6)sweepOnce(x.w,0,650);else if(x.top>t+H*.8&&x.w.swept)unsweep(x.w)})}
+ addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(tick)}},{passive:true});
+ addEventListener("resize",measure);if(document.fonts)document.fonts.ready.then(measure);setTimeout(measure,500);measure();
+});</script><div class="chin" aria-hidden="true"></div><script>(function(){var last=scrollY,hide=document.body.dataset.hide==="1",ticking=false;
+function upd(){ticking=false;var y=Math.max(0,scrollY);document.body.style.setProperty("--hdA",Math.min(1,y/160).toFixed(3));
+ if(hide){if(y<80)document.body.classList.remove("hdhide");else if(y>last+6)document.body.classList.add("hdhide");else if(y<last-6)document.body.classList.remove("hdhide")}
+ if(Math.abs(y-last)>6)last=y}
+addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});upd()})();</script><script>document.addEventListener("click",function(e){var b=e.target.closest("[data-set-theme]");if(b)try{localStorage.setItem("scrolls-theme",b.dataset.setTheme)}catch(x){}});</script></body></html>
