@@ -445,7 +445,8 @@ function hide(){if(!open)return;var back=d.contains(document.activeElement);to(W
 window.drawerShow=show;window.drawerHide=hide;
 document.querySelectorAll('[popovertarget="menu"]').forEach(function(b){b.removeAttribute("popovertarget");b.removeAttribute("popovertargetaction");
  b.addEventListener("click",function(e){e.preventDefault();b.classList.contains("close")||open?hide():show(e.detail===0)})});
-d.addEventListener("click",function(e){if(e.target!==d)return;var r=d.getBoundingClientRect();if(e.clientX<r.left)hide()});
+// A tap on the page beside the open drawer closes it, and goes no further (no link behind it opens).
+document.addEventListener("click",function(e){if(!open||d.contains(e.target))return;var r=d.getBoundingClientRect();if(e.clientX<r.left){e.preventDefault();e.stopPropagation();hide()}},true);
 addEventListener("keydown",function(e){if(e.key==="Escape")hide()});
 d.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&open)setTimeout(hide,10)});
 // Following the finger.
