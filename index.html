@@ -467,18 +467,25 @@ document.querySelectorAll('[popovertarget="menu"]').forEach(function(b){b.remove
 document.addEventListener("click",function(e){if(!open||d.contains(e.target))return;var r=d.getBoundingClientRect();if(e.clientX<r.left){e.preventDefault();e.stopPropagation();hide()}},true);
 addEventListener("keydown",function(e){if(e.key==="Escape")hide()});
 d.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&open)setTimeout(hide,10)});
-// Following the finger.
-var sx=0,sy=0,st=0,mode=null,last=0,lt=0,v=0;
-addEventListener("touchstart",function(e){if(e.touches.length!==1)return;var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=performance.now();mode=null;last=sx;lt=st;v=0;
- if(open)mode="pend-close";else if(sx>28&&sx<innerWidth-14)mode="pend-open"},{passive:true});
-addEventListener("touchmove",function(e){if(!mode)return;var t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy,now=performance.now();
- v=(t.clientX-last)/Math.max(1,now-lt);last=t.clientX;lt=now;
- if(mode.indexOf("pend")===0){if(Math.hypot(dx,dy)<10)return;
-  if(Math.abs(dx)<Math.abs(dy)*.9){mode=null;return}
+// Following the finger. Tuned 2026-12-25 for a casual thumb (on-device feedback: opening was
+// unreliable): a swipe may start at the very right edge, may arc up to about 37° off level, and
+// opens once pulled a quarter of the way or flicked; speed is measured over the last 80 ms, not
+// the last move, which is often still as the thumb lifts.
+var sx=0,sy=0,st=0,mode=null,trail=[];
+function speed(){var now=performance.now(),a=trail[trail.length-1],b=a;for(var i=trail.length-1;i>=0&&now-trail[i].t<=80;i--)b=trail[i];return a&&a.t>b.t?(a.x-b.x)/(a.t-b.t):0}
+addEventListener("touchstart",function(e){if(e.touches.length!==1)return;var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=performance.now();mode=null;trail=[{x:sx,t:st}];
+ if(open)mode="pend-close";else if(sx>28)mode="pend-open"},{passive:true});
+addEventListener("touchmove",function(e){if(!mode)return;var t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+ trail.push({x:t.clientX,t:performance.now()});if(trail.length>12)trail.shift();
+ if(mode.indexOf("pend")===0){if(Math.hypot(dx,dy)<12)return;
+  if(Math.abs(dx)<Math.abs(dy)*.75){mode=null;return}
   if(mode==="pend-open"&&dx<0){mode="open";open=true;if(anim){anim.cancel();anim=null}d.style.transform="translateX("+W()+"px)";d.showPopover();aria(true)}
   else if(mode==="pend-close"&&dx>0){mode="close";if(anim){anim.cancel();anim=null}}else{mode=null;return}}
  if(e.cancelable)e.preventDefault();var w=W(),x=mode==="open"?Math.max(0,w+dx):Math.max(0,dx);d.style.transform="translateX("+Math.min(w,x)+"px)";d.style.setProperty("--bd",1-Math.min(w,x)/w)},{passive:false});
 addEventListener("touchend",function(){if(mode!=="open"&&mode!=="close"){mode=null;return}
- var w=W(),m=new DOMMatrix(getComputedStyle(d).transform).m41,dt=performance.now()-st,dxAll=last-sx,
-  flick=dt<300&&Math.abs(dxAll)>40,keep=mode==="open"?(v<-.3||(flick&&dxAll<0)||(v<.3&&m<w*.5)):!(v>.3||(flick&&dxAll>0)||m>w*.5);mode=null;keep?to(0,Math.min(300,Math.max(140,m/1.6))):hide()},{passive:true});
+ var w=W(),m=new DOMMatrix(getComputedStyle(d).transform).m41,v=speed(),dt=performance.now()-st,dxAll=trail[trail.length-1].x-sx,
+  flick=dt<350&&Math.abs(dxAll)>30,
+  keep=mode==="open"?(v<-.2||(flick&&dxAll<0&&v<=.1)||(v<.2&&m<w*.75)):!(v>.3||(flick&&dxAll>0)||m>w*.5);
+ mode=null;keep?to(0,Math.min(300,Math.max(140,m/1.6))):hide()},{passive:true});
+addEventListener("touchcancel",function(){if(mode==="open"||mode==="close"){mode=null;to(0,200)}else mode=null},{passive:true});
 })();</script><script>document.addEventListener("click",function(e){var b=e.target.closest("[data-set-theme]");if(b)try{localStorage.setItem("scrolls-theme",b.dataset.setTheme)}catch(x){}});</script></body></html>
